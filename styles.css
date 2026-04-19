@@ -1,0 +1,633 @@
+/* ===== RESET & VARIABLES ===== */
+:root {
+    --f1-red: #e10600;      /* Official F1 Red Accent */
+    --f1-red-hover: #b80500;
+    --bg-dark: #121212;     /* Dark Mode Main Background */
+    --bg-darker: #0a0a0a;   /* Alternate dark for sections */
+    --bg-card: #1f1f1f;     /* Slightly lighter dark for cards/forms */
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-color: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Using a modern, motorsport-like font */
+    font-family: 'Titillium Web', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== REUSABLE GLOBALS ===== */
+.red-text {
+    color: var(--f1-red);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--f1-red);
+    color: white;
+    padding: 14px 35px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    border: 2px solid var(--f1-red);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--f1-red);
+}
+
+/* ===== NAVIGATION ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: rgba(10, 10, 10, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+    /* Glassmorphism effect */
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-style: italic;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.login-icon {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--f1-red);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Hero Image with dark gradient overlay */
+    background: linear-gradient(to right, rgba(18, 18, 18, 0.95), rgba(18, 18, 18, 0.6)), 
+                url('https://images.unsplash.com/photo-1541344445839-86ab82e14674?q=80&w=2600&auto=format&fit=crop') center/cover no-repeat;
+    padding: 0 5%;
+    position: relative;
+    margin-top: 80px; /* Offset for fixed nav */
+    height: calc(100vh - 80px);
+}
+
+/* Fade to black gradient at the bottom of hero */
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(to top, var(--bg-dark), transparent);
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 2;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RACES SECTION (CSS GRID) ===== */
+.races-section {
+    padding: 7rem 5%;
+    background-color: var(--bg-dark);
+}
+
+.race-grid {
+    display: grid;
+    /* Responsive Grid Setup */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.race-card {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.race-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(225, 6, 0, 0.15);
+    border-color: var(--f1-red);
+}
+
+.race-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background-color: #333; /* Fallback color */
+    background-size: cover;
+    background-position: center;
+    border-bottom: 4px solid var(--f1-red);
+}
+
+/* Local images for upcoming races */
+.doc-img-1 { background-image: url('monaco-gp.jpg'); }
+.doc-img-2 { background-image: url('british-gp.jpg'); }
+.doc-img-3 { background-image: url('italian-gp.jpg'); }
+
+.race-info {
+    padding: 1.8rem;
+}
+
+.race-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    font-style: italic;
+}
+
+.race-info .date {
+    color: var(--f1-red);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.race-info .location {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ===== PRICING SECTION (FLEXBOX) ===== */
+.pricing-section {
+    padding: 7rem 5%;
+    background-color: var(--bg-darker);
+}
+
+.pricing-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    /* Responsive Flex Basis */
+    flex: 1 1 300px;
+    max-width: 380px;
+    background-color: var(--bg-card);
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    position: relative;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card:hover {
+    transform: scale(1.03);
+}
+
+/* Highlighted Tier */
+.pricing-card.popular {
+    border: 2px solid var(--f1-red);
+    background: linear-gradient(180deg, var(--bg-card) 0%, rgba(225,6,0,0.08) 100%);
+    transform: scale(1.05); /* Stand out slightly among peers */
+}
+
+.pricing-card.popular:hover {
+    transform: scale(1.08); /* Maintain scaling advantage on hover */
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--f1-red);
+    color: white;
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+
+.pricing-card h3 {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.pricing-card.popular h3 {
+    color: var(--text-main);
+}
+
+.pricing-card .price {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+}
+
+.pricing-card .features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: auto; /* Pushes content upwards */
+}
+
+.pricing-card .features li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    position: relative;
+    padding-left: 1.8rem;
+}
+
+.pricing-card .features li:last-child {
+    border-bottom: none;
+}
+
+/* Custom Checkmark for features */
+.pricing-card .features li::before {
+    content: '✓';
+    color: var(--f1-red);
+    font-weight: bold;
+    font-size: 1.1rem;
+    position: absolute;
+    left: 0;
+}
+
+/* ===== BOOKING FORM SECTION ===== */
+.booking-section {
+    padding: 7rem 5%;
+    background-color: var(--bg-dark);
+}
+
+.booking-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 4rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2.8rem;
+}
+
+.input-row {
+    display: flex;
+    gap: 1.8rem;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Better select appearance */
+.input-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat, repeat;
+    background-position: right .7em top 50%, 0 0;
+    background-size: .65em auto, 100%;
+}
+
+.input-group select option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+::placeholder {
+    color: #555;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+    outline: none;
+    border-color: var(--f1-red);
+    box-shadow: 0 0 0 1px var(--f1-red);
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    padding: 16px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #000;
+    padding: 4rem 5%;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+    letter-spacing: 2px;
+}
+
+footer p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* ===== RESPONSIVE MEDIA QUERIES ===== */
+@media (max-width: 900px) {
+    .pricing-card.popular {
+        transform: scale(1);
+    }
+    
+    .pricing-card.popular:hover {
+        transform: scale(1.03);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .nav-links {
+        display: none; /* Hide standard nav on mobile */
+    }
+
+    .input-row {
+        flex-direction: column;
+        gap: 1.8rem;
+    }
+
+    .booking-container {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .btn-primary {
+        padding: 12px 25px;
+    }
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-page {
+    background-color: var(--bg-dark);
+}
+
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5%;
+    /* No big top margin needed if navbar is fixed, but let's give space to center within screen */
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--bg-card);
+    padding: 3rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    /* Make sure it's lower than header */
+    margin-top: 80px; 
+}
+
+.login-container .section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: -0.5rem;
+}
+
+.forgot-password a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+    color: var(--f1-red);
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+}
+
+.signup-link a {
+    color: var(--f1-red);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.signup-link a:hover {
+    color: var(--f1-red-hover);
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+/* ===== CART MODAL ===== */
+.cart-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+}
+
+.cart-modal-content {
+    background-color: var(--bg-card);
+    margin: 10% auto; 
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+    color: var(--text-main);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--f1-red);
+}
+
+.cart-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-detail-row:last-child {
+    border-bottom: none;
+}
+
+.cart-detail-label {
+    color: var(--text-muted);
+    font-weight: 600;
+}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Ticket | Secure Payment</title>
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        .payment-section {
+            padding: 8rem 5% 5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .payment-wrapper {
+            display: flex;
+            gap: 5rem;
+            max-width: 1100px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .order-summary-container, .payment-form-container {
+            flex: 1;
+            min-width: 320px;
+            background-color: var(--bg-card);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        .order-summary-container h3, .payment-form-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .summary-item.total {
+            font-weight: 700;
+            color: var(--f1-red);
+            font-size: 1.5rem;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="red-text">F1</span> TICKET
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Back to Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="payment-section">
+        <div class="payment-wrapper">
+            
+            <!-- Order Summary -->
+            <div class="order-summary-container">
+                <h3>Order <span class="red-text">Summary</span></h3>
+                <div id="order-details">
+                    <p>Loading order details...</p>
+                </div>
+            </div>
+
+            <!-- Payment Form -->
+            <div class="payment-form-container">
+                <h3>Payment <span class="red-text">Details</span></h3>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+                    <button type="button" id="btn-card" class="btn-primary" style="flex: 1;" onclick="togglePaymentMethod('card')">Credit Card</button>
+                    <button type="button" id="btn-upi" class="btn-primary" style="flex: 1; background-color: #333;" onclick="togglePaymentMethod('upi')">UPI</button>
+                </div>
+
+                <form id="payment-form" class="booking-form">
+                    
+                    <div id="card-fields" style="display: flex; flex-direction: column; gap: 2.5rem;">
+                        <div class="input-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" placeholder="E.g. Max Verstappen" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" maxlength="19" pattern="[0-9\s]+" required>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="cvv">CVV</label>
+                                <input type="password" id="cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="upi-fields" style="display: none; flex-direction: column; gap: 1.5rem; text-align: center; margin-bottom: 20px;">
+                        <p style="margin-bottom: 5px; color: var(--text-muted);">Scan this QR Code to Pay instantly using any UPI app.</p>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=f1ticket@ybl&pn=F1Ticket&cu=INR" alt="UPI QR Code" style="border: 5px solid white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); margin: 0 auto;">
+                        <div class="input-group" style="text-align: left;">
+                            <label for="upi-id">Enter your UPI ID</label>
+                            <input type="text" id="upi-id" placeholder="e.g. username@bank">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-submit">Pay Now</button>
+                    <button type="button" class="btn-primary btn-submit" style="background-color: #333; margin-top: 10px;" onclick="window.location.href='index.html'">Cancel</button>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="red-text">F1</span> TICKET
+            </div>
+            <p>&copy; 2026 F1 Ticket. Secure Checkout Page.</p>
+        </div>
+    </footer>
+
+    <script>
+        function renderOrderSummary() {
+            const orderDetailsContainer = document.getElementById('order-details');
+            const savedItem = localStorage.getItem('website3_cart_details');
+            
+            if (savedItem) {
+                const parsed = JSON.parse(savedItem);
+                const cartArray = Array.isArray(parsed) ? parsed : [parsed];
+                
+                if (cartArray.length === 0) {
+                    orderDetailsContainer.innerHTML = `
+                        <p style="color: var(--text-muted);">No items found in cart.</p>
+                        <a href="index.html" class="btn-primary" style="margin-top: 20px; display: inline-block;">Browse Tickets</a>
+                    `;
+                    document.getElementById('payment-form').style.display = 'none';
+                    return;
+                }
+                
+                let htmlOutput = '';
+                let grandTotal = 0;
+
+                cartArray.forEach((item, index) => {
+                    // MOCK PRICING LOGIC
+                    let priceObj = { 'General Admission': 250, 'Grandstand': 650, 'VIP Paddock Club': 4500 };
+                    let pricePerTicket = priceObj[item.type] || 500; 
+                    let total = pricePerTicket * parseInt(item.quantity);
+                    grandTotal += total;
+
+                    htmlOutput += `
+                        <div style="position: relative; ${index !== 0 ? 'margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--border-color);' : ''}">
+                            <div class="summary-item">
+                                <span>Race:</span>
+                                <span>${item.race}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Package:</span>
+                                <span>${item.type} ($${pricePerTicket})</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Quantity:</span>
+                                <span>${item.quantity}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span style="color: var(--text-muted);">Subtotal:</span>
+                                <span>$${total.toLocaleString()}</span>
+                            </div>
+                            <div style="text-align: right; margin-top: 5px;">
+                                <button type="button" onclick="removePaymentItem(${index})" style="background-color: transparent; color: var(--f1-red); border: none; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 0.85rem;">Remove Item</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                htmlOutput += `
+                    <div class="summary-item total" style="margin-top: 20px; padding-top: 15px; border-top: 2px solid var(--border-color);">
+                        <span>Grand Total:</span>
+                        <span>$${grandTotal.toLocaleString()}</span>
+                    </div>
+                `;
+
+                orderDetailsContainer.innerHTML = htmlOutput;
+            } else {
+                orderDetailsContainer.innerHTML = `
+                    <p style="color: var(--text-muted);">No items found in cart.</p>
+                    <a href="index.html" class="btn-primary" style="margin-top: 20px; display: inline-block;">Browse Tickets</a>
+                `;
+                document.getElementById('payment-form').style.display = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderOrderSummary);
+
+        window.removePaymentItem = function(index) {
+            const savedItem = localStorage.getItem('website3_cart_details');
+            if (savedItem) {
+                let parsed = JSON.parse(savedItem);
+                let cartArray = Array.isArray(parsed) ? parsed : [parsed];
+                cartArray.splice(index, 1);
+                localStorage.setItem('website3_cart_details', JSON.stringify(cartArray));
+                renderOrderSummary();
+            }
+        }
+
+        function togglePaymentMethod(method) {
+            const cardFields = document.getElementById('card-fields');
+            const upiFields = document.getElementById('upi-fields');
+            const btnCard = document.getElementById('btn-card');
+            const btnUpi = document.getElementById('btn-upi');
+
+            if (method === 'card') {
+                cardFields.style.display = 'flex';
+                upiFields.style.display = 'none';
+                btnCard.style.backgroundColor = 'var(--f1-red)';
+                btnUpi.style.backgroundColor = '#333';
+                
+                document.getElementById('card-name').required = true;
+                document.getElementById('card-number').required = true;
+                document.getElementById('expiry').required = true;
+                document.getElementById('cvv').required = true;
+                document.getElementById('upi-id').required = false;
+
+            } else {
+                cardFields.style.display = 'none';
+                upiFields.style.display = 'flex';
+                btnCard.style.backgroundColor = '#333';
+                btnUpi.style.backgroundColor = 'var(--f1-red)';
+
+                document.getElementById('card-name').required = false;
+                document.getElementById('card-number').required = false;
+                document.getElementById('expiry').required = false;
+                document.getElementById('cvv').required = false;
+                document.getElementById('upi-id').required = true;
+            }
+        }
+
+        const cardNumberInput = document.getElementById('card-number');
+        if (cardNumberInput) {
+            cardNumberInput.addEventListener('input', function(e) {
+                // Instantly remove non-numeric entries using Javascript Regex
+                let targetValue = e.target.value.replace(/[^\d]/g, '');
+                
+                // Formats numbers neatly with a space every 4 digits
+                if (targetValue.length > 0) {
+                    targetValue = targetValue.match(/.{1,4}/g).join(' ');
+                }
+                
+                e.target.value = targetValue;
+            });
+        }
+
+        document.getElementById('payment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate Payment Processing
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert("Payment Successful! Enjoy your F1 weekend!");
+                localStorage.removeItem('website3_cart_details');
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
